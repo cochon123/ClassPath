@@ -1,0 +1,137 @@
+// ScheduleGPT Prisma Schema
+// Database: NEON PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Program: Academic program or degree program
+model program {
+  id          String   @id // "SD", "DMS", "CET" - using program code as ID
+  name        String
+  code        String   @unique // Code programme (SD, DMS, CET)
+  description String?
+  semesters   Int      // Number of semesters (4, 7, or 4)
+  totalCredits Float   // Total credits required for the program
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  courses course[]
+
+  @@map("program")
+}
+
+// Course: Individual course offering
+model course {
+  id             String   @id // "SD-CPRG-216" - format: programCode-courseCode
+  program_id     String
+  code           String   // "CPRG-216"
+  name           String
+  credits        Float    // Credit hours (1.5, 3.0, etc.)
+  description    String?
+  level          Int      // 1-4 (based on semester: 1-2=level1, 3-4=level2, etc.)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  program        program             @relation(fields: [program_id], references: [id], onDelete: Cascade)
+  prerequisites  course[]            @relation("CoursePrerequisites")
+  prerequisiteOf course[]            @relation("CoursePrerequisites")
+  instances      course_instance[]
+  preferences    preference[]
+
+  @@unique([program_id, code])
+  @@map("course")
+}
+
+// Schedule: Generated schedule for a user session
+model schedule {
+  id          String   @id @default(cuid())
+  user_hash   String   // Anonymous user identifier (MD5 hash)
+  semester    Int      // Semester number (1-8)
+  year        Int      // Academic year
+  status      String   @default("draft") // draft, generated, locked
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  course_instances course_instance[]
+
+  @@map("schedule")
+}
+
+// CourseInstance: A specific offering of a course with schedule and professor
+model course_instance {
+  id             String   @id // "SD-CPRG-216-INST-1"
+  course_id      String
+  professor_id   String
+  schedule       Json     // Array of {day, startTime, endTime}
+  classroom      String
+  seats_total    Int
+  seats_available Int
+  semester       Int      // 1-7
+  year           Int      // 1 or 2
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  course         course       @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  professor      professor    @relation(fields: [professor_id], references: [id])
+  schedules      schedule[]
+
+  @@map("course_instance")
+}
+
+// Professor: Academic professor with ratings
+model professor {
+  id         String   @id
+  firstName  String
+  lastName   String
+  department String
+  rating     Float    // 1.5 - 5.0
+  ratingCount Int     // Number of ratings
+  email      String
+  bio        String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  courses    course_instance[]
+
+  @@map("professor")
+}
+
+// Preference: User's course preferences and constraints
+model preference {
+  id          String   @id @default(cuid())
+  user_hash   String
+  course_id   String
+  priority    Int      @default(1) // 1=low, 2=medium, 3=high
+  preferred_times String? // JSON array of preferred time slots
+  avoid_days  String? // JSON array of days to avoid
+  notes       String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  course course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_hash, course_id])
+  @@map("preference")
+}
+
+// OptimizationJob: AI optimization job tracking
+model optimization_job {
+  id          String   @id @default(cuid())
+  user_hash   String
+  schedule_id String?  @db.Text
+  status      String   // pending, processing, completed, failed
+  parameters  String   @db.Text // JSON object of optimization parameters
+  result      String?  @db.Text // JSON object of optimization result
+  error       String?
+  started_at  DateTime?
+  completed_at DateTime?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@map("optimization_job")
+}

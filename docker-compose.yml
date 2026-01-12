@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # Frontend - SvelteKit
+  frontend:
+    build:
+      context: ./schedulegpt-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./schedulegpt-frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    command: npm run dev -- --host 0.0.0.0
+
+  # Backend - NestJS
+  backend:
+    build:
+      context: ./schedulegpt-backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./schedulegpt-backend:/app
+      - /app/node_modules
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - PORT=3001
+      - NODE_ENV=development
+      - FRONTEND_URL=http://localhost:5173
+    depends_on:
+      - db
+
+  # Note: We're using NEON PostgreSQL (remote serverless), not a local database container
+  # If you need a local database for testing, uncomment the service below:
+  #
+  # db:
+  #   image: postgres:15-alpine
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #     POSTGRES_DB: schedulegpt
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #
+  # volumes:
+  #   postgres_data:

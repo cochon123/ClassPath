@@ -1,0 +1,16 @@
+installation:
+  version: 6.0.0-alpha.22
+  installDate: 2026-01-07T17:09:38.781Z
+  lastUpdated: 2026-01-07T17:09:38.781Z
+modules:
+  - core
+  - bmm
+ides:
+  - claude-code
+  - codex
+  - cursor
+  - github-copilot
+  - antigravity
+  - opencode
+  - windsurf
+  - qwen
