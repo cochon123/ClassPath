@@ -1,0 +1,281 @@
+for the zones we will have:
+- behind the king tower left
+- behind the king tower rigth
+- back right
+- back left
+- center
+- bridge right
+- bridge left
+- defense left
+- defense right
+- opponent defense left
+- opponent defense right
+- opponent corner
+- princess tower right
+- princess tower left
+- opponent princess tower right
+- opponent princess tower left
+- king tower
+
+ok pour les limitations du site actuel, 
+pour la selection de cours, on pourrait juste demander a l'utilisateur son programe et son semestre (sem 1, sem 2 ...) ensuite il va cliquer sur les cours qu'il veut prendre ce semestre parmi tout les cours disponible. et si il cree un compte, on pourra le suivre dans le temps et pour le semestre suivant on lui propeserait uniquement les cours qu'il peut prendre pour le second semestre (en fonction de ses prerequis) 
+mais si on ne le suit pas la methode qui consiste a choisr directement ses cours en utilisant le nom du cours reste la plus simple et la plus rapide. j'essaie de penser a de meilleure methode mais ca me semble compliquer car les programmes ne sont pas lineaire, un etudiant peut choisir de prendre ses maths les premiers semestre et un autre peut le prendre en dernier, et si un eleve ne valide pas il devra reprendre. donc meme si on le suit ca peut devenir compliquer. ok je viens de penser a quelque chose on pourrait 
+- demander le programme (software development)
+- montrer la liste des cours et lui demander de selectionner ce qu'il a deja fait (css 1 et 2, html 1, javascript 4 (4 est le dernier niveau dans notre exemple))
+- et ensuite lui montrer la liste de ce qu'il peut faire ce semestre (css 3, html 2, pas de javascript )
+ok mon idee vient de s'affine un peu plus je crois. on peut juste afficher la liste des cours avec les matierre comme colonnes et les niveau en ligne comme ca l'utilisateur peut visuellement voir ou il en est et selectionner les cours suivant. visuellement aussi, si il selectionnent un java 3, java 3 va passer en vert et java 1 et 2 vont passer en gris pour montrer que si tu selectionne cela tu devrait avoir deja fait cela.
+
+
+je compte utiliser l'ia apres que les cours aient ete selectionner. l'utilisateur va donner ses preferences a l'ia et potentiellement des heures qui doivent etre absolument libre ect. ensuite une animation va se lancer pour montrer que l'ia travaille. ce qui va se passe sous le capeaux c'est que plusieurs combinaisons vont etre creer et l'IA va choisir celle qui se rapproche le plus de ce que l'utilisateur desire. si 5 proposition sont assez proche, on va les afficher sous forme calendrier hebdomadaire, une a la fois, des fleches a gauche et a groite pour cycler sur les propositions, et un texte de l'ia qui donnent les avantage et les inconvegnant. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ excuse moi a l'étape précédente tu m'a demandé si je voulais ajouter d'autres
+ fonctionnalités je t'ai répondu non alors qu'en fait ya d'autres fonctionnalités que
+ je veux ajouter. la première fonctionnalité c'est de créer une extension web qui permettrait d'automatiser la selection de son emploi de temps dans le vrai site de l'ecole, une fois que l'emploi de temps aura ete choisi.
+ là on pourra prendre l'emploie de temps qu'on a trouvé avec notre site web d'une manière simple pour l'utilisateur. ça
+ peut juste être du json, je ne sais pas ou du texte je ne sais pas et prendre ce json ensuite
+ dirige l'utilisateur sur le vrai site de registration via un lien(il n'as pas a deviner ou le site se trouve ou a faire le long chemin pour y parvenir). une fois sur le
+ site de l'école l'utilisateur va juste coller ce json et l'extension web va sélectionner notre
+ programme à notre place toujours pour rendre l'expérience utilisateur plus fluide aussi il
+ faut ajouter une option qui permet d'ajouter le programme direct
+ dans google calendar ou dans une autre application d'emploi de temps mais pour l'instant on va se
+ concentrer sur google calendar et ce sera une manière subtile de demander à l'utilisateur son
+ email et d'avoir un suivi de l'utilisateur comme ça si on sait que au semestre 1 il a fait telle matière
+ au semestre 2 on saura directement les prérequis qu'il a et on pourra lui proposer de nouvelles
+ matières plus facilement mais tout ca ne sera pas dans le mvp. je pense meme que dans une version encore plus longtaine au lieu d'obliger l'utilisateur a copier coller des chose on pourra directement faire communiquer l'extension et notre site. 
+
+est ce que l'on peut reflechir la dessus avant de passer a l'option suivante ?
+
+
+
+ l'extension sera une extension de schedule gpt ce ne sera pas un produit séparé
+ je parle d'une vraie intégration de l'API google
+ calendar et en passant une authentification mais ça c'est pour une étape suivante
+ pour le MVP on ne va même pas intégrer cette fonctionnalité
+ cette fonctionnalité on va l'intégrer après le MVP
+ mais sinon l'utilisateur va copier manuellement on va utiliser de qr code
+ je ne sais pas encore comment faire la communication site web api.
+ 
+ 
+ 
+ ok juste pour clarification je ne veux pas une seule page qui contiennent tous les éléments ça
+ va être toufut je veux une page pour sélectionner son programme une page pour sélectionner cour que
+ l'on veut et le niveau des coupr par exemple html 1 ou html niveau 2 html niveau 3 une page
+ pour donner la description de notre emploi du temps parfait à l'IA je veux une page
+ où on va juste montrer l'animation pour attendre que toute les combinaisons soit traite par l'IA et enfin
+ je veux une page où on pourra voir la liste des emplois de temps avec des appercu a gauche et a droite pour laisser deviner qu'il ya plusieurs propositions sur les quel on peut cycler (genre un carroussel moderne)
+ (il faut aussi un bouton retour si on veut refaire une precedente etape.)
+ mais je ne veut pas utiliser plusieur url ou recharger la page. 
+ 
+  je pense pas qu'il y aura d'autres types d'utilisateurs on peut juste penser à
+ ajouter certaine fonctionnalité pour les développeurs et c'est tout aussi
+ pour la différence entre les élèves expérimentés les élèves nouveaux on peut
+ juste mettre un bouton "choisir ses cours" soi-même à la deuxième phase je crois
+ donc au lieu de montrer juste le tableau des matières on peut montrer le tableau
+ des matières et un bouton en bas qui dit choisi ses propres cours au cas où un
+ élève expérimenté aurait déjà ses cours et voudrait juste les organiser là
+ 
+ 
+  tu as dit que le back-end n'est pas requis mais en fait il est requis juste
+ qu'on ne va pas utiliser de vraies données donc on va avoir un back-end
+ simple entre guillemets dans lequel on va connecter une base de données avec de
+ fausses data mais c'est tout rien de compliqué mais il y a quand même du back-end
+ cela va aussi nous preparer pour les versions suivantes.
+ 
+ je pensais plutot a utiliser nestjs, prisma, postgres et svelte. user interact only in english
+ 
+ - il faut des meilleures fausse donnes (plus complete)
+ - Chaque programme devrait diriger vers des cours différents.
+ - On devrait aussi avoir des fausses données pour les professeurs.
+ Tout devrait être consistant.
+ - chaque programme doit mener a des cours differents
+ - il faut un systeme qui permet de faire les combinaisons des cours, de l'es passer a l'ia dans un format qu'elle peut analyser pour faire ses decisions
+ 
+ 
+ - pour choisir son programe il faut une barre de recheche en gros au centre et quand on commence a taper du text ca montre les correspondance
+ - l'ui du tableau a la partie 2 ou on choisi les cours est jolie mais le fait que l'on doit scroller gache l'ux il faudrait utiliser un vrai tableau et pas des tuiles. on devrait pouvoir afficher 5 lignes (level/semester, surtout level), pas besoin d'afficher le nombre de credit.
+ - le calendrier a besoin d'une colone qui montre les heures (de 8h a 19h)
+ - on devrait pouvoir hover un cours dans le calendrier pour avoir plus de details sur celui ci.
+ - on devrait pouvoir voir le score du prof sans hover. 
+ - l'element de la fleche ne doit pas etre la, on doit juste pouvoir cliquer sur les autres calendrier en second plan.
+ - a la place du span "AI optimized" and "X credits" on devrait voir le debut de la justifications de l'ia avec un bouton extand qui peut etendre le texte avec une joile animation. et un boutton 
+
+
+ok maintenant je veux creer ma premiere story pour modifier la code base. il est important que tu lise la documentation pour voir comment ca se fait proprement.
+ voici des exemples de programmes proposés par l'école on n'a pas besoin
+ de prendre ça à la lettre par exemple il disait que par semestre on doit avoir
+ quatre ou cinq cours mais ça dépend des élèves certains élèves pourront choisir
+ d'avoir trois cours je veux juste utiliser ça comme base pour faire les
+ tests. je veux que tu identifies les relations de prerequis pour creer un seeding coherent et utilisable.
+ Pour chaque cours, il faudra créer 2, 3 ou 4 instances. Chaque instance d'un cours sera associée à un professeur et chaque instance d'un cours aura ses heures à elle.
+ Par exemple, pour le cours de chimie de premier niveau, il pourra y avoir par exemple 3 instances.
+ Une instance qui passe le lundi à 13h et le jeudi à 15h.
+ Une instance qui passe le vendredi à 14h et le jeudi à 8h.
+ Une instance qui passe le mardi à 12h et le mercredi à 8h.
+ Et pour chacune de ces instances, il faudra le un professeur associé avec un score associé.
+
+
+
+
+course : software dev
+	 Suggested schedule of study
+Year 1
+Semester 1
+Semester 1 courses Course code 	Course name 	Credit
+COMM 238 	Technical Communications I 	3.0
+CPNT 217 	Introduction to Network Systems 	3.0
+CPRG 213 	Web Development 1 	3.0
+CPRG 216 	Object-Oriented Programming 1 	3.0
+MATH 237 	Mathematics for Technologists 	3.0
+Semester 1 total 	15.0
+Semester 2
+Semester 2 courses Course code 	Course name 	Credit
+CPRG 211 	Object-Oriented Programming 2 	3.0
+CPRG 250 	Database Design and Programming 	3.0
+CPSY 200 	Software Analysis and Design 	3.0
+CPSY 202 	User Experience and Design 	3.0
+PHIL 241 	Critical Thinking 	3.0
+Semester 2 total 	15.0
+Year 1 total 	30.0
+Co-op work term (optional)
+Optional work term Course code 	Course name 	Credit
+CPWK 255 	Cooperative Work Term 	0.0
+Year 2
+Semester 3
+Semester 3 courses Course code 	Course name 	Credit
+CPRG 303 	Mobile Application Development  	3.0
+CPRG 304 	Object-Oriented Programming 3 	3.0
+CPRG 306 	Web Development 2 	3.0
+CPRG 307 	Database Programming 	3.0
+CPSY 301 	Software Projects: Analysis, Design, and Management 	3.0
+Semester 3 total 	15.0
+Semester 4
+Semester 4 courses Course code 	Course name 	Credit
+CPRG 305 	Software Testing and Deployment 	3.0
+CPSY 300 	Cloud Computing for Software Development 	3.0
+INTP 302 	Emerging Trends in Software Development 	3.0
+ITSC 320 	Software Security 	3.0
+PROJ 309 	Capstone Project 	3.0
+Semester 4 total 	15.0
+Year 2 total  	30.0
+Program total 	60.0
+
+
+
+Diagnostic Medical Sonography
+
+Suggested schedule of study
+Year 1
+Semester 1
+Semester 1 courses Course code 	Course name 	Credit
+ANPH 205 	Sectional Anatomy 	3.0
+ANPH 209 	Anatomy and Physiology 	3.0
+DMST 202 	Ultrasound Scanning Fundamentals 	1.5
+DMST 217 	Professional Practice 1 	3.0
+MEDT 211 	Medical Terminology 1 	1.5
+PHYS 216 	Physics 1 	3.0
+Semester 1 total 	15.0
+Semester 2
+Semester 2 courses Course code 	Course name 	Credit
+DMST 244 	Obstetrics and Gynecology Sonography 1 	3.0
+DMST 253 	Adult Echocardiography 1 	3.0
+DMST 254 	Abdomen and Superficial Structure 1 	3.0
+DMST 265 	Vascular Sonography 1 	3.0
+INFC 215 	Infection Prevention and Control 	1.5
+PHYS 254 	Physics 2 	1.5
+Semester 2 total 	15.0
+Semester 3
+Semester 3 courses Course code 	Course name 	Credit
+DMST 283 	Adult Echocardiography 2 	1.5
+DMST 285 	Obstetrics and Gynecology Sonography 2 	1.5
+DMST 293 	Vascular Sonography 2 	1.5
+DMST 295 	Abdomen and Superficial Structures 2 	1.5
+MRAD 374 	Research in Allied Health 	1.5
+Semester 3 total 	7.5
+Year 1 total 	37.5
+Year 2
+Semester 4
+Semester 4 courses Course code 	Course name 	Credit
+DMST 276 	Professional Practice 2 	1.5
+PHYS 314 	Physics 3 	3.0
+DMST 315 	Obstetrics and Gynecology Sonography 3 	3.0
+DMST 326 	Abdomen and Superficial Structures 3 	3.0
+DMST 333 	Adult Echocardiography 3 	3.0
+DMST 343 	Vascular Sonography 3 	3.0
+Semester 4 total 	16.5
+Semester 5
+Semester 5 courses Course code 	Course name 	Credit
+PRCT 300 	Clinical Practicum 1 	7.5
+Semester 5 total 	7.5
+Semester 6
+Semester 6 courses Course code 	Course name 	Credit
+PRCT 310 	Clinical Practicum 2 	7.5
+Semester 6 total 	7.5
+Year 2 total 	31.5
+Year 3
+Semester 7
+Semester 7 courses Course code 	Course name 	Credit
+DMST 375 	Clinical Integration 	3.0
+PRCT 380 	Clinical Practicum 3 	7.5
+Semester 7 total 	10.5
+Program total 	79.5
+
+
+The Chemical Engineering Technology 
+
+Suggested schedule of study
+Year 1
+Semester 1
+Semester 1 courses Course code 	Course name 	Credit
+CHEM 224 	Engineering Chemistry I 	1.5
+COMM 256 	Professional Communication and Presentation Skills 	3.0
+COMP 220 	Computer Fundamentals 	3.0
+INRY 200 	Introduction to Chemical Engineering 	1.5
+MATH 238 	Math for Engineering and Tech I 	3.0
+THRM 235 	Thermodynamics 	3.0
+Semester 1 total 	15.0
+Semester 2
+Semester 2 courses Course code 	Course name 	Credit
+INST 256 	Instrumentation and Process Control 	3.0
+ENGD 275 	Flow Diagram Development and AutoCAD 	1.5
+FLDS 255 	Industrial Fluid Systems 	3.0
+CHEM 264 	Engineering Chemistry II 	3.0
+MATH 288 	Mathematics for Engineering and Technology II 	3.0
+STAT 245 	Statistics for Engineering and Technology I 	3.0
+Semester 2 total 	16.5
+Year 1 total 	31.5
+Year 2
+Semester 3
+Semester 3 courses Course code 	Course name 	Credit
+CHEN 308 	Chemical Engineering Calculations 	3.0
+CHEN 309 	Process Computer Simulation Lab 	1.5
+CHEN 312 	Unit Operations Laboratory 	1.5
+CHEN 313 	Heat Transfer 	3.0
+CHEN 314 	Mass Transfer 	3.0
+PROJ 327 	Technical Project Management 	3.0
+Semester 3 total 	15.0
+Semester 4
+Semester 4 courses Course code 	Course name 	Credit
+CHEN 350 	Analytical Instrumentation 	3.0
+EMTL 350 	Materials 	1.5
+ENVS 365 	Environmental Engineering and Management 	3.0
+OCHS 350 	Occupational Health and Safety 	3.0
+PETR 310 	Petroleum Production 	1.5
+PROJ 396 	Energy Capstone Project 	3.0
+Semester 4 total 	15.0
+Year 2 total 	30.0
+Program total 	61.5
+
+faisons d'abord ca et ensuite on va adapter le reste de la codebase a ses changement.
+est ce que ce que je dis fait du sens , est ce que je saute une etape ?

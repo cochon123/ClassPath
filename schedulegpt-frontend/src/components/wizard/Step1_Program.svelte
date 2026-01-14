@@ -74,13 +74,8 @@
 
 <div class="flex flex-col items-center justify-center min-h-[60vh] w-full max-w-4xl mx-auto px-4">
   
-  <div class="text-center mb-12 space-y-4">
-    <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-300">
-      Find Your Program
-    </h1>
-    <p class="text-gray-400 text-lg">
-      Start typing to select your academic path
-    </p>
+  <div class="text-center mb-12">
+    <h1 class="text-3xl md:text-4xl font-bold mb-2">Start typing to select your academic path</h1>
   </div>
 
   <div class="w-full max-w-2xl relative z-20">

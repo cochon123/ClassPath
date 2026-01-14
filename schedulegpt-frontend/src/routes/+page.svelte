@@ -50,7 +50,7 @@
   {/if}
 
   <!-- Main Container -->
-  <main class="w-full max-w-5xl relative min-h-[600px] flex items-center justify-center">
+  <main class="w-full relative min-h-[600px] flex items-center justify-center transition-all duration-500 {step === 5 ? 'max-w-[95vw] h-[90vh]' : 'max-w-5xl'}">
     
     {#key step}
       <div 
