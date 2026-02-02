@@ -1,32 +1,33 @@
 import { writable } from 'svelte/store';
+import type { Program, Course, Professor, CourseInstance, ScheduleSlot } from '../lib/types';
 
-// Types
-export interface Program {
-  id: string;
-  name: string;
-  code: string;
-}
-
-export interface Course {
-  id: string;
-  code: string;
-  name: string;
-  credits: number;
-  semester?: number;
-}
-
+// Types matching SD-002 requirements
 export interface ScheduleSession {
-  dayOfWeek: number;
-  startTime: string;
-  endTime: string;
-  courseName: string;
+  day: string; // 'monday', 'tuesday', etc.
+  startTime: string; // "HH:MM"
+  endTime: string; // "HH:MM"
   courseCode: string;
+  courseName: string;
+  professor?: {
+    firstName: string;
+    lastName: string;
+    rating: number;
+  };
+  classroom?: string;
+  course?: {
+    level?: number;
+    credits?: number;
+    description?: string;
+  };
 }
 
 export interface GeneratedSchedule {
   id?: string;
   summary: string;
   schedule: ScheduleSession[];
+  justification?: string;
+  totalCredits?: number;
+  totalScore?: number;
 }
 
 export interface WizardState {
@@ -34,7 +35,7 @@ export interface WizardState {
   direction: 'forward' | 'backward';
   data: {
     program: Program | null;
-    courses: Course[]; // Selected courses
+    courses: Course[]; // Selected courses with new structure
     preferences: {
       description: string;
       constraints: string[];

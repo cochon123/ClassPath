@@ -79,14 +79,20 @@ export class OptimizationService {
       // Create prompt for Gemini
       const prompt = this.buildOptimizationPrompt(courses, userPreferences, constraints);
 
-      // Call Gemini API
+      // Call Gemini API (or fallback)
       const result = await this.generateOptimization(prompt);
+
+      // Parse the result to check if AI failed
+      const parsedResult = JSON.parse(result);
+
+      // If AI failed, still return the job but mark it appropriately
+      const jobStatus = parsedResult.error ? 'completed' : 'completed'; // We'll still mark as completed with error result so frontend can handle fallback
 
       // Update job with result
       const updatedJob = await this.prisma.optimization_job.update({
         where: { id: job.id },
         data: {
-          status: 'completed',
+          status: jobStatus,
           result: result,
           completed_at: new Date(),
         },
@@ -185,6 +191,18 @@ Requirements:
   }
 
   private async generateOptimization(prompt: string): Promise<string> {
+    // Check if API key is configured
+    if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === '') {
+      console.warn('GEMINI_API_KEY not configured - returning empty schedule for frontend fallback');
+      return JSON.stringify({
+        error: 'AI_NOT_CONFIGURED',
+        schedule: [],
+        justification: 'AI service not configured',
+        totalCredits: 0,
+        totalHours: 0
+      });
+    }
+
     try {
       const result = await this.model.generateContent(prompt);
       const response = result.response;
@@ -194,19 +212,61 @@ Requirements:
       const jsonMatch = text.match(/OPTIMIZATION_RESULT:\s*(\{[\s\S]*\})/);
 
       if (jsonMatch) {
-        return jsonMatch[1];
+        // Validate the extracted JSON
+        try {
+          const parsed = JSON.parse(jsonMatch[1]);
+          if (!parsed.schedule || !Array.isArray(parsed.schedule)) {
+            console.warn('AI returned invalid schedule format - using fallback');
+            return JSON.stringify({
+              error: 'AI_INVALID_FORMAT',
+              schedule: [],
+              justification: 'AI returned invalid format',
+              totalCredits: 0,
+              totalHours: 0
+            });
+          }
+          return jsonMatch[1];
+        } catch (parseError) {
+          console.warn('Failed to parse AI response:', parseError);
+          return JSON.stringify({
+            error: 'AI_PARSE_ERROR',
+            schedule: [],
+            justification: 'Failed to parse AI response',
+            totalCredits: 0,
+            totalHours: 0
+          });
+        }
       }
 
       // Fallback: try to parse the whole response as JSON
       try {
-        JSON.parse(text);
-        return text;
+        const parsed = JSON.parse(text);
+        if (parsed.schedule && Array.isArray(parsed.schedule)) {
+          return text;
+        } else {
+          throw new Error('Invalid response format');
+        }
       } catch {
-        throw new Error('Failed to parse optimization result from AI');
+        console.warn('Failed to parse whole response as JSON');
+        return JSON.stringify({
+          error: 'AI_RESPONSE_ERROR',
+          schedule: [],
+          justification: 'AI generated an unparseable response',
+          totalCredits: 0,
+          totalHours: 0
+        });
       }
     } catch (error) {
       console.error('Gemini API Error:', error);
-      throw new Error(`AI optimization failed: ${error.message}`);
+      // Return a structured error response instead of throwing
+      return JSON.stringify({
+        error: 'AI_FAILED',
+        errorMessage: error.message,
+        schedule: [],
+        justification: 'AI service failed - using fallback configurations',
+        totalCredits: 0,
+        totalHours: 0
+      });
     }
   }
 
